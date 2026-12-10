@@ -81,7 +81,6 @@
     en-croissant
     stockfish
     gnuchess
-    mistral-vibe
 
     # --- Complementos de DMS (lo que DMS no trae por sí mismo) ---
     kitty
