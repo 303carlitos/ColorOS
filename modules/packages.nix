@@ -78,7 +78,6 @@
     vlc
     qview
     equibop
-    cutechess
     en-croissant
     stockfish
     gnuchess
