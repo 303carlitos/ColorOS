@@ -1,0 +1,72 @@
+{ config, pkgs, ... }:
+
+{
+  # ---------------------------------------------------------------------------
+  # ARRANQUE Y KERNEL
+  # ---------------------------------------------------------------------------
+  # Lanzaboote reemplaza a systemd-boot: instala systemd-boot pero arranca un
+  # stub firmado (lanzaboote) que verifica la firma de cada generación.
+  # boot.loader.systemd-boot.configurationLimit sigue siendo el que usa lzbt.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.timeout = 0;
+  # 2 generaciones es muy poco margen si una actualización rompe algo.
+  boot.loader.systemd-boot.configurationLimit = 5;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Touchpad I2C-HID (PIXA3854) del Framework + ntsync para Wine (kvm-intel ya está en hardware-configuration.nix)
+  boot.kernelModules = [ "i2c_hid_acpi" "i2c_designware_pci" "intel_lpss_pci" "ntsync" ];
+
+  # Compresión y menos escrituras en SSD para Btrfs
+  fileSystems."/".options = [ "compress=zstd" "noatime" ];
+
+  # ---------------------------------------------------------------------------
+  # HARDWARE: FIRMWARE, GRÁFICOS, AUDIO, BLUETOOTH
+  # ---------------------------------------------------------------------------
+  # Incluye sof-firmware (audio), wifi/bluetooth Intel, etc.
+  hardware.enableRedistributableFirmware = true;
+  hardware.cpu.intel.updateMicrocode = true;
+  hardware.framework.enableKmod = false;
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [
+      intel-media-driver # VA-API (iHD) para la iGPU Intel
+      vpl-gpu-rt         # QuickSync (oneVPL)
+      libvdpau-va-gl     # VDPAU sobre VA-API
+    ];
+  };
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  # DDC/CI para controlar el brillo de monitores externos
+  hardware.i2c.enable = true;
+
+  # Habilitar uinput
+  hardware.uinput.enable = true;
+
+  # --- VIRTUALIZACIÓN (Con virtualbox) ---
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "carlos" ];
+  virtualisation.spiceUSBRedirection.enable = true;
+
+  # ---------------------------------------------------------------------------
+  # ENERGÍA Y RENDIMIENTO (i5-1340P: 4 núcleos P + 8 E, 28 W)
+  # ---------------------------------------------------------------------------
+  # Con 24 GB de RAM, zram con zstd es más que suficiente y evita escribir en el SSD.
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 25;
+  };
+
+  # Menos despertares de CPU/disco en batería.
+  boot.kernel.sysctl = {
+    "vm.dirty_writeback_centisecs" = 1500;
+    "kernel.nmi_watchdog" = 0;
+  };
+}
