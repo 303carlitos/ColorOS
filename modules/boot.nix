@@ -12,6 +12,17 @@
   # 2 generaciones es muy poco margen si una actualización rompe algo.
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
+  # Kernel latest (7.x) de nixpkgs + endurecimiento runtime vía nix-mineral
+  # (modules/hardening.nix). NOTA: `linuxPackages_hardened` fue eliminado de
+  # nixpkgs unstable (2026-03-18, falta de mantenimiento; todo hardened ≤ 6.14
+  # está EOL) y nix-mineral omite linux-hardened a propósito (docs/OMITTED.md:
+  # rompe userns sin privilegio y tiene actualizaciones irregulares). El kernel
+  # stock de NixOS ya trae compilado FORTIFY_SOURCE, STACKPROTECTOR_STRONG,
+  # SLAB_FREELIST_HARDENED/RANDOM, HARDENED_USERCOPY, IBT y MODULE_SIG.
+  #
+  # Decisión (2026): NO activar module.sig_enforce ni lockdown=integrity.
+  # Sería lo único que falta, pero rechazaría los módulos out-of-tree sin
+  # firmar de VirtualBox (vboxdrv). Si algún día se firma con MOK, revisar.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Touchpad I2C-HID (PIXA3854) del Framework + ntsync para Wine (kvm-intel ya está en hardware-configuration.nix)
