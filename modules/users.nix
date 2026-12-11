@@ -11,6 +11,6 @@
       "uinput"
     ];
   };
-  users.users.shell = pkgs.fish;
+  users.deafultUserShell = pkgs.fish;
 }
 
