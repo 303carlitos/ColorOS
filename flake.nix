@@ -16,9 +16,16 @@
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Endurecimiento del sistema (nix-community/nix-mineral).
+    # Usa el mismo nixpkgs (unstable) que el resto del sistema.
+    nix-mineral = {
+      url = "github:nix-community/nix-mineral";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixos-hardware, antigravity-nix, ... }: {
+  outputs = inputs@{ self, nixpkgs, nixos-hardware, antigravity-nix, nix-mineral, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };

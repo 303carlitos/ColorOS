@@ -7,6 +7,7 @@
     ./modules/packages.nix
     ./modules/overlays.nix
     ./modules/users.nix
+    ./modules/hardening.nix
   ];
 
   # ---------------------------------------------------------------------------
@@ -32,7 +33,6 @@
   networking.networkmanager.enable = true;
   networking.nftables.enable = true;
   networking.networkmanager.wifi.powersave = true;
-
   time.timeZone = "America/Bogota";
   i18n.defaultLocale = "es_ES.UTF-8";
   i18n.extraLocaleSettings = {
