@@ -6,8 +6,10 @@
   # ---------------------------------------------------------------------------
   # SERVICIOS DE SISTEMA
   # ---------------------------------------------------------------------------
-  services.fwupd.enable = true;
-  services.fprintd.enable = true;
+  services.fwupd = {
+    enable = true;
+    extraRemotes = [ "lvfs-testing" ];
+  };
   services.hardware.bolt.enable = true;
 
   security.rtkit.enable = true;
@@ -31,11 +33,6 @@
     fileSystems = [ "/" ];
   };
   services.journald.settings.Journal.SystemMaxUse = "500M";
-  # Actualizaciones de Firmware
-  services.fwupd = {
-    enable = true;
-    extraRemotes = [ "lvfs-testing" ];
-  };
 
   # -------------------------------------------------------------------------- 
   # Nix mineral: HARDENING (En alfa)
