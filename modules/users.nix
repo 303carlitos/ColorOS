@@ -10,6 +10,6 @@
       "libvirtd"
       "uinput"
     ];
-    shell = pkgs.fish;
   };
+  users.defaultUsersShell = pkgs.fish;
 }
