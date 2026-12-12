@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   # Import de nix-mineral
@@ -60,6 +60,29 @@
   # mismo btrfs que /, que systemd-shutdown sincroniza y remonta read-only
   # antes del poweroff; el mount detached se libera solo cuando muere el
   # último proceso que lo usa.
+  # ---------------------------------------------------------------------------
+  # ARREGLO DEFINITIVO APAGADO: "[FAILED] Failed unmounting /var/lib|/var/log"
+  # ---------------------------------------------------------------------------
+  # Causa raíz (diagnosticada con captura de consola /dev/vcs + /proc/1/mountinfo):
+  # los bind mounts de subvolúmenes con `x-initrd.mount` (/etc, /var, /var/lib,
+  # /var/log) los monta el initrd en /sysroot Y LUEGO PID1 vuelve a montar
+  # /var/lib encima -> montaje APILADO DOBLE (verificado en /proc/1/mountinfo).
+  # Al apagar, el umount del job solo quita una instancia, la otra deja el
+  # punto montado y el job falla con "[FAILED] Failed unmounting".
+  # En stage-1 de NixOS nada necesita estos montajes (no hay LUKS; el journal
+  # persistente se rellena después vía systemd-journal-flush, flujo estándar),
+  # así que se eliminan de x-initrd: PID1 los monta una única vez y el
+  # desmontaje queda limpio.
+  fileSystems = {
+    "/etc".options = lib.mkForce [ "bind" "nodev" "nosuid" ];
+    "/var".options = lib.mkForce [ "bind" "nodev" "noexec" "nosuid" ];
+    "/var/lib".options = lib.mkForce [ "bind" "exec" "nodev" "nosuid" ];
+    "/var/log".options = lib.mkForce [ "bind" "nodev" "noexec" "nosuid" ];
+  };
+
+  # Cinturón y tirantes: LazyUnmount en los mounts para que ningún proceso
+  # (p.ej. journald, que vive hasta el final — systemd#867) provoque un
+  # EBUSY visible en el último instante del apagado.
   systemd.units = {
     "var-log.mount" = {
       overrideStrategy = "asDropin";
@@ -80,6 +103,47 @@
       text = ''
         [Mount]
         LazyUnmount=yes
+      '';
+    };
+  };
+
+  # ---------------------------------------------------------------------------
+  # DEBUG TEMPORAL: capturador de consola para diagnosticar los [FAILED] de
+  # var-{log,lib}.mount al apagar. Toma instantáneas de /dev/vcs* cada 50 ms
+  # y guarda solo los cambios en /console-cap.log (subvol raíz, nunca se
+  # desmonta). DefaultDependencies=no para que systemd no lo pare durante el
+  # apagado; muere con el SIGTERM/SIGKILL final de systemd-shutdown, después
+  # de los jobs de desmontaje. ELIMINAR cuando se resuelva el diagnóstico.
+  # ---------------------------------------------------------------------------
+  systemd.services.console-cap = {
+    description = "Temporary console text capturer (shutdown debug)";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "local-fs.target" ];
+    unitConfig.DefaultDependencies = "no";
+    serviceConfig = {
+      Type = "simple";
+      Restart = "always";
+      ExecStart = pkgs.writeShellScript "console-cap" ''
+        export PATH=/run/current-system/sw/bin
+        log=/console-cap.log
+        # limitar tamaño: conserva solo el último tramo
+        if [ "$(stat -c %s $log 2>/dev/null || echo 0)" -gt 5242880 ]; then
+          tail -c 1048576 $log > $log.tmp && mv $log.tmp $log
+        fi
+        { echo "##### BOOT $(cat /proc/sys/kernel/random/boot_id) $(date +%F_%T) #####"; } >> $log
+        declare -A prev
+        while :; do
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            [ -e /dev/vcs$i ] || continue
+            cur=$(dd if=/dev/vcs$i bs=4096 count=128 2>/dev/null | tr -d '\000')
+            h=$(printf '%s' "$cur" | md5sum | cut -d" " -f1)
+            if [ "''${prev[$i]:-}" != "$h" ]; then
+              prev[$i]=$h
+              { echo "=== vcs$i t=$(date +%H:%M:%S.%3N) ==="; printf '%s\n' "$cur"; } >> $log
+            fi
+          done
+          sleep 0.05
+        done
       '';
     };
   };
