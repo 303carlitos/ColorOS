@@ -50,22 +50,37 @@
     };
   };
 
-  # Arreglo para errores de shutdown
-  systemd.services.shutdown-lazy-umount = {
-    description = "Detach /var/log and /var/lib lazily before shutdown umounts";
-    wantedBy = [ "multi-user.target" ];
-    before = [ "shutdown.target" ];
-    after = [ "var-log.mount" "var-lib.mount" ];
-    unitConfig = {
-      DefaultDependencies = "no";
-      Conflicts = "shutdown.target";
+  # Arreglo para errores de shutdown ("Failed to Unmount /var/log, /var/lib").
+  # Causa: journald corre hasta el final del apagado y no tiene dependencia
+  # sobre var-log.mount (systemd#867), y /var/lib la sostienen procesos con
+  # archivos abiertos mientras PID1 ya intenta el umount -> EBUSY visible.
+  # Solución: LazyUnmount=yes en los propios mount units (drop-in) -> su
+  # umount usa -l (detach), el job de parada termina con éxito y no se
+  # imprime ningún error. Los datos están a salvo: son subvolúmenes del
+  # mismo btrfs que /, que systemd-shutdown sincroniza y remonta read-only
+  # antes del poweroff; el mount detached se libera solo cuando muere el
+  # último proceso que lo usa.
+  systemd.units = {
+    "var-log.mount" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Mount]
+        LazyUnmount=yes
+      '';
     };
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${pkgs.coreutils}/bin/true";
-      # '-' = ignorar código de salida (si ya está desmontado, no importa)
-      ExecStop = "-${pkgs.util-linux}/bin/umount -l /var/log /var/lib";
+    "var-lib.mount" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Mount]
+        LazyUnmount=yes
+      '';
+    };
+    "var-tmp.mount" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Mount]
+        LazyUnmount=yes
+      '';
     };
   };
 
