@@ -23,9 +23,19 @@
       url = "github:nix-community/nix-mineral";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Lanzaboote: arranque firmado para UEFI Secure Boot. Instala systemd-boot
+    # pero arranca un stub UKI firmado que verifica el kernel/initrd de cada
+    # generación, de modo que NO hay que re-firmar nada en cada rebuild.
+    # Claves en /var/lib/sbctl (gestionadas con sbctl). Fijado a la release
+    # estable v1.2.0.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixos-hardware, antigravity-nix, nix-mineral, ... }: {
+  outputs = inputs@{ self, nixpkgs, nixos-hardware, antigravity-nix, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -34,6 +44,9 @@
 
         # Perfil oficial para Framework 13 con Intel Core de 13.ª gen (i5-1340P)
         nixos-hardware.nixosModules.framework-13th-gen-intel
+
+        # Arranque firmado (Secure Boot) vía lanzaboote
+        lanzaboote.nixosModules.lanzaboote
 
         ./configuration.nix
       ];

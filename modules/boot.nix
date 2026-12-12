@@ -4,10 +4,17 @@
   # ---------------------------------------------------------------------------
   # ARRANQUE Y KERNEL
   # ---------------------------------------------------------------------------
-  # Lanzaboote reemplaza a systemd-boot: instala systemd-boot pero arranca un
-  # stub firmado (lanzaboote) que verifica la firma de cada generación.
-  # boot.loader.systemd-boot.configurationLimit sigue siendo el que usa lzbt.
-  boot.loader.systemd-boot.enable = true;
+  # SECURE BOOT con lanzaboote: reemplaza el instalador de systemd-boot por uno
+  # que firma cada generación (kernel+initrd como UKI) con las claves de
+  # /var/lib/sbctl (gestionadas con sbctl, ver modules/services.nix).
+  # No hay que re-firmar nada a mano en cada rebuild.
+  # Nota: boot.loader.systemd-boot.configurationLimit sigue siendo el que usa
+  # lzbt para limitar generaciones, aunque systemd-boot.enable = false.
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+  };
+  boot.loader.systemd-boot.enable = false;
   boot.loader.timeout = 0;
   # 2 generaciones es muy poco margen si una actualización rompe algo.
   boot.loader.systemd-boot.configurationLimit = 5;

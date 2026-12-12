@@ -17,25 +17,14 @@
   # ---------------------------------------------------------------------------
   # SECURE BOOT: SBCTL
   # ---------------------------------------------------------------------------
-  # Gestor de claves y firma para UEFI Secure Boot (reemplaza a sbsigntool a mano).
-  # Primer uso, UNA sola vez (desde el sistema instalado, con Secure Boot en Setup Mode):
+  # Gestor de claves y firma para UEFI Secure Boot. El firmado de cada
+  # generación lo hace lanzaboote automáticamente (ver modules/boot.nix).
+  # Primer uso, UNA sola vez (con Secure Boot en Setup Mode):
   #   sudo sbctl create-keys
-  #   sudo sbctl enroll-keys -m        # -m incluye las claves de Microsoft
-  #                                    # (evita romper el firmware/oprom y Windows)
-  # A partir de ahí, el activation script de abajo re-firma en cada switch.
+  #   sudo sbctl enroll-keys -m   # -m incluye las claves de Microsoft
+  #                               # (evita romper el firmware/oprom y Windows)
+  # Después: sudo sbctl status / sudo bootctl status para verificar.
   environment.systemPackages = [ pkgs.sbctl ];
-
-  # Firma automática tras cada nixos-rebuild switch: sbctl solo firma lo que
-  # falta o quedó sin firma (nueva generación del kernel/initrd, systemd-boot,
-  # fwupd, etc.). Si todavía no existen claves en /var/lib/sbctl, no hace nada.
-  system.activationScripts.sbctl-sign = pkgs.lib.stringAfter [ "etc" ] ''
-    if [ -d /var/lib/sbctl/keys ]; then
-      ${pkgs.sbctl}/bin/sbctl sign-all || true
-    fi
-  '';
-  # NOTA: la alternativa integrada es boot.lanzaboote, que firma generaciones
-  # nuevas sin tocar /nix/store. Si algún día se cambia a lanzaboote, quitar
-  # este activation script y usar pkiBundle = "/var/lib/sbctl".
   services.pipewire = {
     enable = true;
     alsa.enable = true;
