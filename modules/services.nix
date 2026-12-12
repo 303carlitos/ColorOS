@@ -34,7 +34,7 @@
   # Actualizaciones de Firmware
   services.fwupd = {
     enable = true;
-    extraRemotes = [ "lvvfs-testing" ];
+    extraRemotes = [ "lvfs-testing" ];
   };
 
   # -------------------------------------------------------------------------- 
