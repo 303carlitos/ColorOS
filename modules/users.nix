@@ -5,10 +5,8 @@
     isNormalUser = true;
     description = "Carlos";
     extraGroups = [
-      "networkmanager" "wheel" "audio" "video" "input" "dialout" "uucp"
+      "networkmanager" "wheel" "audio" "video" "dialout" "uucp"
       "i2c"
-      "libvirtd"
-      "uinput"
     ];
   };
   users.defaultUserShell = pkgs.fish;
