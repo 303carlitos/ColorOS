@@ -64,7 +64,7 @@
       RemainAfterExit = true;
       ExecStart = "${pkgs.coreutils}/bin/true";
       # '-' = ignorar código de salida (si ya está desmontado, no importa)
-      ExecStop = "-${pkgs.util-linux}/bin/umount -l /var/log /var/tmp";
+      ExecStop = "-${pkgs.util-linux}/bin/umount -l /var/log /var/lib";
     };
   };
 
