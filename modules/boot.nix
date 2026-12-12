@@ -38,6 +38,38 @@
   # Compresión y menos escrituras en SSD para Btrfs
   fileSystems."/".options = [ "compress=zstd" "noatime" ];
 
+  # Hardening + Shutdown Fixing
+  fileSystems = {
+    "/etc".options = lib.mkForce [ "bind" "nodev" "nosuid" ];
+    "/var".options = lib.mkForce [ "bind" "nodev" "noexec" "nosuid" ];
+    "/var/lib".options = lib.mkForce [ "bind" "exec" "nodev" "nosuid" ];
+    "/var/log".options = lib.mkForce [ "bind" "nodev" "noexec" "nosuid" ];
+  };
+  # Fixing service
+  systemd.units = {
+    "var-log.mount" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Mount]
+        LazyUnmount=yes
+      '';
+    };
+    "var-lib.mount" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Mount]
+        LazyUnmount=yes
+      '';
+    };
+    "var-tmp.mount" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Mount]
+        LazyUnmount=yes
+      '';
+    };
+  };
+
   # ---------------------------------------------------------------------------
   # HARDWARE: FIRMWARE, GRÁFICOS, AUDIO, BLUETOOTH
   # ---------------------------------------------------------------------------
