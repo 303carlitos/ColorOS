@@ -11,20 +11,7 @@
     extraRemotes = [ "lvfs-testing" ];
   };
   services.hardware.bolt.enable = true;
-
   security.rtkit.enable = true;
-
-  # ---------------------------------------------------------------------------
-  # SECURE BOOT: SBCTL
-  # ---------------------------------------------------------------------------
-  # Gestor de claves y firma para UEFI Secure Boot. El firmado de cada
-  # generación lo hace lanzaboote automáticamente (ver modules/boot.nix).
-  # Primer uso, UNA sola vez (con Secure Boot en Setup Mode):
-  #   sudo sbctl create-keys
-  #   sudo sbctl enroll-keys -m   # -m incluye las claves de Microsoft
-  #                               # (evita romper el firmware/oprom y Windows)
-  # Después: sudo sbctl status / sudo bootctl status para verificar.
-  environment.systemPackages = [ pkgs.sbctl ];
   services.pipewire = {
     enable = true;
     alsa.enable = true;

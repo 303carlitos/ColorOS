@@ -58,6 +58,7 @@
     unzip
     pciutils
     usbutils
+    sbctl
     brave
     spotify
     blender

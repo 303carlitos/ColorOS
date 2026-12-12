@@ -17,7 +17,7 @@
   boot.loader.systemd-boot.enable = false;
   boot.loader.timeout = 0;
   # 2 generaciones es muy poco margen si una actualización rompe algo.
-  boot.loader.systemd-boot.configurationLimit = 5;
+  boot.loader.systemd-boot.configurationLimit = 2;
   boot.loader.efi.canTouchEfiVariables = true;
   # Kernel latest (7.x) de nixpkgs + endurecimiento runtime vía nix-mineral
   # (modules/hardening.nix). NOTA: `linuxPackages_hardened` fue eliminado de
