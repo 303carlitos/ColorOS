@@ -7,7 +7,6 @@
     ./modules/packages.nix
     ./modules/overlays.nix
     ./modules/users.nix
-    ./modules/shutdown.nix
   ];
 
   # ---------------------------------------------------------------------------

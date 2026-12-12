@@ -49,6 +49,25 @@
     };
   };
 
+  # Arreglo para errores de shutdown
+  systemd.services.shutdown-lazy-umount = {
+    description = "Detach /var/log and /var/tmp lazily before shutdown umounts";
+    wantedBy = [ "multi-user.target" ];
+    before = [ "shutdown.target" ];
+    after = [ "var-log.mount" "var-tmp.mount" ];
+    unitConfig = {
+      DefaultDependencies = "no";
+      Conflicts = "shutdown.target";
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.coreutils}/bin/true";
+      # '-' = ignorar código de salida (si ya está desmontado, no importa)
+      ExecStop = "-${pkgs.util-linux}/bin/umount -l /var/log /var/tmp";
+    };
+  };
+
   # ---------------------------------------------------------------------------
   # ESCRITORIO: HYPRLAND + DANKMATERIALSHELL (DMS)
   # ---------------------------------------------------------------------------
