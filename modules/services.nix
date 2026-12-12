@@ -31,6 +31,11 @@
     fileSystems = [ "/" ];
   };
   services.journald.settings.Journal.SystemMaxUse = "500M";
+  # Actualizaciones de Firmware
+  services.fwupd = {
+    enable = true;
+    extraRemotes = [ "lvvfs-testing" ];
+  };
 
   # -------------------------------------------------------------------------- 
   # Nix mineral: HARDENING (En alfa)
@@ -51,10 +56,10 @@
 
   # Arreglo para errores de shutdown
   systemd.services.shutdown-lazy-umount = {
-    description = "Detach /var/log and /var/tmp lazily before shutdown umounts";
+    description = "Detach /var/log and /var/lib lazily before shutdown umounts";
     wantedBy = [ "multi-user.target" ];
     before = [ "shutdown.target" ];
-    after = [ "var-log.mount" "var-tmp.mount" ];
+    after = [ "var-log.mount" "var-lib.mount" ];
     unitConfig = {
       DefaultDependencies = "no";
       Conflicts = "shutdown.target";
