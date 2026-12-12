@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  # Import de nix-mineral
+  imports = [ inputs.nix-mineral.nixosModules.nix-mineral ];
   # ---------------------------------------------------------------------------
   # SERVICIOS DE SISTEMA
   # ---------------------------------------------------------------------------
@@ -29,6 +31,23 @@
     fileSystems = [ "/" ];
   };
   services.journald.settings.Journal.SystemMaxUse = "500M";
+
+  # -------------------------------------------------------------------------- 
+  # Nix mineral: HARDENING (En alfa)
+  # --------------------------------------------------------------------------
+  nix-mineral = {
+    enable = true;
+
+    # Preset orientado a escritorio (ver detalle arriba).
+    preset = [ "compatibility" ];
+
+    settings = {
+      # nix-mineral aleatoriza la MAC por conexión por defecto. Se desactiva
+      # para mantener el comportamiento actual de NetworkManager (MAC estable,
+      # misma identidad ante routers/redes corporativas y con filtro MAC).
+      network.random-mac = false;
+    };
+  };
 
   # ---------------------------------------------------------------------------
   # ESCRITORIO: HYPRLAND + DANKMATERIALSHELL (DMS)
