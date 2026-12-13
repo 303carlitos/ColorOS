@@ -48,6 +48,10 @@
       # misma identidad ante routers/redes corporativas y con filtro MAC).
       network.random-mac = false;
     };
+    extras = {
+      # odio la ia generativa que hace cosas de sistema desde el userspace
+      tmpfiles.etc-nixos = true;
+    };
   };
 
   # ---------------------------------------------------------------------------
