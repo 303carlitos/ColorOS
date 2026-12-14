@@ -98,6 +98,9 @@
   # Ollama y Hermes
   services.ollama.enable = true;
 
+  # Flatpak
+  services.flatpak.enable = true;
+
   # ---------------------------------------------------------------------------
   # WINE: UDEV (ntsync), GAMEMODE Y BINFMT
   # ---------------------------------------------------------------------------
