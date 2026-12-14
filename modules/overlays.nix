@@ -2,7 +2,6 @@
 
 {
   nixpkgs.overlays = [
-    inputs.antigravity-nix.overlays.default
     (final: prev: {
       # JDK con JavaFX integrado globalmente en pkgs
       jdk25-custom = prev.symlinkJoin {
