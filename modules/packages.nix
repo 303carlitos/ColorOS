@@ -64,9 +64,6 @@
     blender
     ringracers
     libreoffice-qt
-    (google-antigravity.override {
-      browserPkg = brave;
-    })
     yq
     (python3.withPackages (ps: with ps; [
       pyserial
