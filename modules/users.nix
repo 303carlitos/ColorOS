@@ -5,7 +5,7 @@
     isNormalUser = true;
     description = "Carlos";
     extraGroups = [
-      "networkmanager" "wheel" "audio" "video" "dialout" "uucp" "input"
+      "networkmanager" "wheel" "audio" "video" "dialout" "uucp"
       "i2c"
     ];
   };
