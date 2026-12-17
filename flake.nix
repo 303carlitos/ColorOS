@@ -18,6 +18,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Colibri: servidor de modelos locales (GLM/Qwen) con API OpenAI + UI web.
+    # Fijado a la etiqueta v2.4.0 (la versión instalada). Usa su propio
+    # nixpkgs (26.05) fijado en su flake.lock: NO sigue al unstable del
+    # sistema para que la compilación de los motores siga siendo reproducible.
+    colibri.url = "github:JustVugg/colibri/v2.4.0";
+
     # Lanzaboote: arranque firmado para UEFI Secure Boot. Instala systemd-boot
     # pero arranca un stub UKI firmado que verifica el kernel/initrd de cada
     # generación, de modo que NO hay que re-firmar nada en cada rebuild.

@@ -7,6 +7,7 @@
     ./modules/packages.nix
     ./modules/overlays.nix
     ./modules/users.nix
+    ./modules/colibri-server.nix
   ];
 
   # ---------------------------------------------------------------------------
