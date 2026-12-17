@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   fonts.packages = with pkgs; [
@@ -108,5 +108,8 @@
     _7zz
     samba
     vulkan-tools
+
+    # --- Colibri: servidor de modelos locales (CLI `coli`) ---
+    inputs.colibri.packages.x86_64-linux.colibri
   ];
 }
