@@ -111,5 +111,8 @@
 
     # --- Colibri: servidor de modelos locales (CLI `coli`) ---
     inputs.colibri.packages.x86_64-linux.colibri
+
+    # --- OpenClaw: asistente IA autoalojado (gateway + CLI, se configura con `openclaw onboard`) ---
+    openclaw
   ];
 }
