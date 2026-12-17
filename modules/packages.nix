@@ -80,6 +80,7 @@
     stockfish
     gnuchess
     mistral-vibe
+    opencode
 
     # --- Complementos de DMS (lo que DMS no trae por sí mismo) ---
     kitty
