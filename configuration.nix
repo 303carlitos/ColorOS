@@ -21,10 +21,6 @@
     options = "--delete-older-than 7d";
   };
   nixpkgs.config.allowUnfree = true; # Spotify, Discord, VS Code, firmware...
-  # OpenClaw: nixpkgs lo marca "inseguro" porque un agente IA con acceso total
-  # al sistema es intrínsecamente vulnerable a prompt injection. Se permite
-  # a sabiendas (solo se ejecuta como usuario, nunca como root).
-  nixpkgs.config.permittedInsecurePackages = [ "openclaw-2026.10.5" ];
   nix.extraOptions = ''
     !include /etc/nix/tokens.conf
   '';
