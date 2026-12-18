@@ -152,7 +152,7 @@
       ExecStart = lib.concatStringsSep " " [
         "${inputs.colibri.packages.x86_64-linux.colibri}/bin/coli"
         "web"
-        "--model /home/carlos/colibri-models/qwen3-coder"
+        "--model /home/carlos/colibri-models/qwen3-coder" # Cambiar al directorio deseado
         "--host 0.0.0.0"
         "--port 8000"
         "--auto-tier"
