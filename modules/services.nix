@@ -95,8 +95,6 @@
   # Shell de fish
   programs.fish.enable = true;
 
-  # Ollama y Hermes
-  services.ollama.enable = true;
 
   # ---------------------------------------------------------------------------
   # WINE: UDEV (ntsync), GAMEMODE Y BINFMT
