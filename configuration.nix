@@ -18,12 +18,9 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 7d";
+    options = "--delete-older-than 8d";
   };
   nixpkgs.config.allowUnfree = true; # Spotify, Discord, VS Code, firmware...
-  nix.extraOptions = ''
-    !include /etc/nix/tokens.conf
-  '';
 
   # ---------------------------------------------------------------------------
   # RED, IDIOMA, HORA Y TECLADO

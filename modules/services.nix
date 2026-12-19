@@ -8,7 +8,7 @@
   # ---------------------------------------------------------------------------
   services.fwupd = {
     enable = true;
-    extraRemotes = [ "lvfs-testing" ];
+    extraRemotes = [ "lvfs-testing" ]; # Framewrok no actualiza firmware en stable
   };
   services.hardware.bolt.enable = true;
   security.rtkit.enable = true;
@@ -19,8 +19,7 @@
     pulse.enable = true;
   };
 
-  # power-profiles-daemon: el gestor recomendado para Intel 12ª/13ª gen.
-  # NO activar TLP ni auto-cpufreq a la vez: se pisan.
+  # power-profiles-daemon: me gusta
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
