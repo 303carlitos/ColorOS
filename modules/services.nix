@@ -101,7 +101,7 @@
   # WINE: UDEV (ntsync), GAMEMODE Y BINFMT
   # ---------------------------------------------------------------------------
   services.udev.extraRules = ''
-    KERNEL=="ntsync", MODE="0660"
+    KERNEL=="ntsync", GROUP="ntsync", MODE="0660"
   '';
 
   programs.gamemode = {
