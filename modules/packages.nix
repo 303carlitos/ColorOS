@@ -80,6 +80,7 @@
     stockfish
     gnuchess
     mistral-vibe
+    mpvpaper
 
     # --- Complementos de DMS (lo que DMS no trae por sí mismo) ---
     kitty
