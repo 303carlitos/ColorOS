@@ -3,7 +3,7 @@
 {
   nixpkgs.overlays = [
     (final: prev: {
-      # JDK (SIN JAVAFX) integrado globalmente en pkgs
+      # JDK 25 Con Librerias Graficas Para Minecraft
       jdk25-custom = prev.symlinkJoin {
         name = "jdk25-custom";
         paths = [ prev.jdk25 ];
