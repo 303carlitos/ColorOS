@@ -33,7 +33,7 @@
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
   # -------------------------------------------------------------------------- 
-  # Nix mineral: HARDENING (En alfa)
+  # Nix mineral: HARDENING (En alfa), Sin LUKS (Es Innecesario en mi caso)
   # --------------------------------------------------------------------------
   nix-mineral = {
     enable = true;
