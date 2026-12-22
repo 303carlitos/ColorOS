@@ -19,8 +19,8 @@
   # 2 generaciones es muy poco margen si una actualización rompe algo.
   boot.loader.systemd-boot.configurationLimit = 4;
   boot.loader.efi.canTouchEfiVariables = true;
-  # Kernel latest (7.x) de nixpkgs + endurecimiento runtime vía nix-mineral
-  # (modules/hardening.nix). NOTA: `linuxPackages_hardened` fue eliminado de
+  # Kernel latest (7.x) de nixpkgs + endurecimiento runtime vía nix-mineral.
+  # NOTA: `linuxPackages_hardened` fue eliminado de
   # nixpkgs unstable (2026-03-18, falta de mantenimiento; todo hardened ≤ 6.14
   # está EOL) y nix-mineral omite linux-hardened a propósito (docs/OMITTED.md:
   # rompe userns sin privilegio y tiene actualizaciones irregulares). El kernel
