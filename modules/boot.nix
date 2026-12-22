@@ -69,6 +69,10 @@
       '';
     };
   };
+  
+  # Optimizando NixOS
+  systemd.services.NetworkManager-wait-online.enable = false;
+  systemd.network.wait-online.enable = false;
 
   # ---------------------------------------------------------------------------
   # HARDWARE: FIRMWARE, GRÁFICOS, AUDIO, BLUETOOTH
