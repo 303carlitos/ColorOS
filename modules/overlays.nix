@@ -3,7 +3,7 @@
 {
   nixpkgs.overlays = [
     (final: prev: {
-      # JDK con JavaFX integrado globalmente en pkgs
+      # JDK (SIN JAVAFX) integrado globalmente en pkgs
       jdk25-custom = prev.symlinkJoin {
         name = "jdk25-custom";
         paths = [ (prev.jdk25.override { enableJavaFX = true; }) ];
