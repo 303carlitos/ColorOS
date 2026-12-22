@@ -6,7 +6,7 @@
       # JDK con JavaFX integrado globalmente en pkgs
       jdk25-custom = prev.symlinkJoin {
         name = "jdk25-custom";
-        paths = [ prev.jdk25 ];
+        paths = [ (prev.jdk25.override { enableJavaFX = true; }) ];
         nativeBuildInputs = [ prev.makeWrapper ];
         postBuild = ''
           wrapProgram $out/bin/java \
