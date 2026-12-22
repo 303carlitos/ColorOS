@@ -59,6 +59,6 @@ sudo nixos-rebuild switch --flake .#framework
    ```
 7. Activa Secure Boot y comprueba con `sbctl status`.
 
-## Volver atrás
+## Volver atrás (En cuanto a generaciones del proyecto)
 
 Mantén pulsada la barra espaciadora al arrancar para ver el menú y elegir una generación anterior.
