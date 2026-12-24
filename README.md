@@ -17,7 +17,6 @@ Mi configuración personal de NixOS (unstable, con flakes) para un Framework 13 
 | `flake.nix` | Entradas y definición del host `framework` |
 | `ryoku.nix` | Escritorio Ryoku, Hyprland y preferencias del host |
 | `configuration.nix` | Nix, red, idioma, hora y teclado |
-| `hardware-configuration.nix` | Discos y hardware de este equipo (MODIFICAR CON ``` nixos-generate-config --root /mnt/ # O el nombre del directorio de configs ```) |
 | `modules/boot.nix` | Arranque, kernel, hardware y energía |
 | `modules/services.nix` | Servicios, hardening y escritorio |
 | `modules/packages.nix` | Paquetes, fuentes y nix-ld |
