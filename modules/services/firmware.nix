@@ -45,7 +45,7 @@
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
   
-  # ???
+  # TRIM periódico para el SSD
   services.fstrim.enable = true;
 
   # Btr
