@@ -11,7 +11,6 @@
     apps = {
       ryomanager.enable = true;
       ryoni.enable = true;
-      ryotunes.enable = true;
       ryoport.enable = true;
     };
 

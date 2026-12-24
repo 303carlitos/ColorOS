@@ -3,6 +3,7 @@
 {
   imports = [
     ./modules/boot.nix
+    ./modules/flatpak.nix
     ./modules/services.nix
     ./modules/packages.nix
     ./modules/overlays.nix

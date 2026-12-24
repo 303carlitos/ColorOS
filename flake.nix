@@ -6,6 +6,10 @@
       url = "github:Ryoku-dev/Ryoku-on-NixOS/main";
     };
 
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
+    };
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Perfiles de hardware (aquí, el de tu Framework)
@@ -31,12 +35,13 @@
     };
   };
 
-  outputs = inputs@{ ryoku, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ ryoku, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ryoku.nixosModules.default
+        nix-flatpak.nixosModules.nix-flatpak
         ./ryoku.nix
         ./hardware-configuration.nix
 
