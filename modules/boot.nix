@@ -72,30 +72,6 @@
     };
   };
   
-  # ---------------------------------------------------------------------------
-  # HARDWARE: FIRMWARE, GRÁFICOS, AUDIO, BLUETOOTH
-  # ---------------------------------------------------------------------------
-  # Incluye sof-firmware (audio), wifi/bluetooth Intel, etc.
-  hardware.enableRedistributableFirmware = true;
-  hardware.cpu.intel.updateMicrocode = true;
-  hardware.framework.enableKmod = false;
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    extraPackages = with pkgs; [
-      intel-media-driver # VA-API (iHD) para la iGPU Intel
-      vpl-gpu-rt         # QuickSync (oneVPL)
-      libvdpau-va-gl     # VDPAU sobre VA-API
-    ];
-  };
-
-  hardware.bluetooth = {
-    enable = lib.mkForce true;
-    powerOnBoot = true;
-    settings.Policy.AutoEnable = lib.mkForce true;
-  };
-
   # DDC/CI para controlar el brillo de monitores externos
   hardware.i2c.enable = true;
 
