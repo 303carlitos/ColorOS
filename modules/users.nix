@@ -3,11 +3,11 @@
 {
   users.groups.ntsync = { };
 
-  users.users.carlos = {
+  users.users.juandi = {
     isNormalUser = true;
-    description = "Carlos";
+    description = "Juandi";
     extraGroups = [
-      "networkmanager" "wheel" "audio" "video" "dialout" "uucp"
+      "networkmanager" "wheel" "audio" "video" "dialout" "uucp" "input"
       "i2c" "ntsync"
     ];
   };
