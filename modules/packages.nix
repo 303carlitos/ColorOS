@@ -10,10 +10,8 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  environment.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt6ct";
-    NIXOS_OZONE_WL = "1";
-  };
+  # Shell
+  programs.fish.enable = true;
 
   environment.pathsToLink = [ "/share/gsettings-schemas" ];
 

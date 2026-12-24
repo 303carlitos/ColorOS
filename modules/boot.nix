@@ -16,6 +16,8 @@
   };
   boot.loader.systemd-boot.enable = false;
   boot.loader.timeout = 0;
+  # Optimizando Journal
+  services.journald.settings.Journal.SystemMaxUse = "500M";
   # 2 generaciones es muy poco margen si una actualización rompe algo.
   boot.loader.systemd-boot.configurationLimit = 4;
   boot.loader.efi.canTouchEfiVariables = true;
