@@ -1,5 +1,5 @@
 {
-  description = "SnowflakeOS: NixOS + Hyprland + Ryoku (Framework 13 - Intel 13th gen)";
+  description = "SnowflakeOS: NixOS + Hyprland + Ryoku (Dell OptiPlex 3050 - Intel)";
 
   inputs = {
     ryoku = {
@@ -12,7 +12,7 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Perfiles de hardware (aquí, el de tu Framework)
+    # Perfiles de hardware.
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     # Que nixos-hardware use el mismo nixpkgs que el sistema
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
@@ -27,8 +27,8 @@
     # Lanzaboote: arranque firmado para UEFI Secure Boot. Instala systemd-boot
     # pero arranca un stub UKI firmado que verifica el kernel/initrd de cada
     # generación, de modo que NO hay que re-firmar nada en cada rebuild.
-    # Claves en /var/lib/sbctl (gestionadas con sbctl). Fijado a la release
-    # estable v1.2.0.
+    # Claves en /var/lib/sbctl (gestionadas con sbctl, ver modules/boot.nix).
+    # Fijado a la release estable v1.2.0.
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +36,7 @@
   };
 
   outputs = inputs@{ ryoku, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
-    nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.optiplex3050 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
@@ -44,8 +44,8 @@
         nix-flatpak.nixosModules.nix-flatpak
         ./hardware-configuration.nix
 
-        # Perfil oficial para Framework 13 con Intel Core de 13.ª gen (i5-1340P)
-        nixos-hardware.nixosModules.framework-13th-gen-intel
+        # Perfil genérico para CPU Intel; funciona con las generaciones del OptiPlex 3050.
+        nixos-hardware.nixosModules.common-cpu-intel
 
         # Arranque firmado (Secure Boot) vía lanzaboote
         lanzaboote.nixosModules.lanzaboote

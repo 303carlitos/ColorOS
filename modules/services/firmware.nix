@@ -1,26 +1,21 @@
 { pkgs, lib, ... }:
 
 {
-  # Firmware Only
-  services.fwupd = {
-    enable = true;
-    extraRemotes = [ "lvfs-testing" ]; # Framewrok no actualiza firmware >
-  };
-  services.hardware.bolt.enable = true;
+  # Actualizaciones de firmware desde el repositorio estable LVFS.
+  services.fwupd.enable = true;
   security.rtkit.enable = true;
-  
-  # Hardware firmware
+
+  # Firmware del equipo y microcódigo Intel.
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
-  
-  # GPU config
+
+  # Aceleración gráfica Intel (VA-API; iGPU de generaciones compatibles).
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
     extraPackages = with pkgs; [
-      intel-media-driver # VA-API (iHD) para la iGPU Intel
-      vpl-gpu-rt         # QuickSync (oneVPL)
-      libvdpau-va-gl     # VDPAU sobre VA-API
+      intel-media-driver
+      libvdpau-va-gl
     ];
   };
 
@@ -30,7 +25,7 @@
     powerOnBoot = true;
     settings.Policy.AutoEnable = lib.mkForce true;
   };
- 
+
   # Audio
   services.pipewire = {
     enable = true;
@@ -38,16 +33,16 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-  
-  # Energy
+
+  # Energía
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
-  
+
   # TRIM periódico para el SSD
   services.fstrim.enable = true;
 
-  # Btr
+  # Btrfs
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";

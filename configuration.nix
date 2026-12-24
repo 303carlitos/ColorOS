@@ -29,7 +29,7 @@
   # ---------------------------------------------------------------------------
   # RED, IDIOMA, HORA Y TECLADO
   # ---------------------------------------------------------------------------
-  networking.hostName = "framework";
+  networking.hostName = "optiplex-3050";
   networking.networkmanager.enable = true;
   networking.nftables.enable = true;
   networking.networkmanager.wifi.powersave = true;

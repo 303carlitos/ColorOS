@@ -34,8 +34,8 @@
   # firmar de VirtualBox (vboxdrv). Si algún día se firma con MOK, revisar.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Touchpad I2C-HID (PIXA3854) del Framework + ntsync para Wine (kvm-intel ya está en hardware-configuration.nix)
-  boot.kernelModules = [ "i2c_hid_acpi" "i2c_designware_pci" "intel_lpss_pci" "ntsync" ];
+  # ntsync para Wine; los demás módulos de hardware se detectan automáticamente.
+  boot.kernelModules = [ "ntsync" ];
 
   # Compresión y menos escrituras en SSD para Btrfs
   fileSystems."/".options = [ "compress=zstd" "noatime" ];
@@ -84,16 +84,16 @@
   virtualisation.spiceUSBRedirection.enable = true;
 
   # ---------------------------------------------------------------------------
-  # ENERGÍA Y RENDIMIENTO (i5-1340P: 4 núcleos P + 8 E, 28 W)
+  # ENERGÍA Y RENDIMIENTO
   # ---------------------------------------------------------------------------
-  # Con 24 GB de RAM, zram con zstd es más que suficiente y evita escribir en el SSD.
+  # zram reduce escrituras al SSD y se adapta a la RAM instalada.
   zramSwap = {
     enable = true;
     algorithm = "zstd";
     memoryPercent = 25;
   };
 
-  # Menos despertares de CPU/disco en batería.
+  # Reduce escrituras periódicas y despertares del watchdog.
   boot.kernel.sysctl = {
     "vm.dirty_writeback_centisecs" = 1500;
     "kernel.nmi_watchdog" = 0;
