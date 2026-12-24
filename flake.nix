@@ -42,7 +42,6 @@
       modules = [
         ryoku.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
-        ./ryoku.nix
         ./hardware-configuration.nix
 
         # Perfil oficial para Framework 13 con Intel Core de 13.ª gen (i5-1340P)

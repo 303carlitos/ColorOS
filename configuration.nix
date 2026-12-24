@@ -3,11 +3,14 @@
 {
   imports = [
     ./modules/boot.nix
-    ./modules/flatpak.nix
-    ./modules/services.nix
     ./modules/packages.nix
     ./modules/overlays.nix
     ./modules/users.nix
+    ./modules/services/desktop.nix
+    ./modules/services/firmware.nix
+    ./modules/services/flatpak.nix
+    ./modules/services/mineral.nix
+    ./modules/services/wine.nix
   ];
 
   # ---------------------------------------------------------------------------
