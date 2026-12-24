@@ -4,7 +4,7 @@ Mi configuración personal de NixOS (unstable, con flakes) para un Framework 13 
 
 ## Qué incluye
 
-- Hyprland con DankMaterialShell
+- Hyprland con Ryoku
 - Secure Boot con Lanzaboote
 - Endurecimiento con nix-mineral (preset `compatibility`)
 - Kernel `latest`, zram y power-profiles-daemon
