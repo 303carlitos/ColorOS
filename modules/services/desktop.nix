@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  programs.steam.enable = true;
+
   # Hyprland
   programs.hyprland = {
     enable = true;
@@ -44,7 +46,7 @@
     };
 
     # Todas las apps ayudan a evitar errores (no hay ninguna innesesaria
-    optionalApps = [
+    # optionalApps = [
       "prompt"
       "bash-edit"
       "fastfetch"
