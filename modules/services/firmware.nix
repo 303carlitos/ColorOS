@@ -12,7 +12,6 @@
   # Hardware firmware
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
-  hardware.framework.enableKmod = false;
   
   # GPU config
   hardware.graphics = {
