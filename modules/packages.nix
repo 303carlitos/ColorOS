@@ -81,6 +81,8 @@
     mistral-vibe
     mpvpaper
     fastfetch
+    protonvpn-gui
+    audacity
 
     # --- Aplicaciones de escritorio ---
     kitty
