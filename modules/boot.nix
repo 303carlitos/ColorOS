@@ -89,8 +89,9 @@
   };
 
   hardware.bluetooth = {
-    enable = true;
+    enable = lib.mkForce true;
     powerOnBoot = true;
+    settings.Policy.AutoEnable = lib.mkForce true;
   };
 
   # DDC/CI para controlar el brillo de monitores externos

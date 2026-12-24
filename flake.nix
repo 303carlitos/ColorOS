@@ -1,9 +1,11 @@
 {
-  description = "SnowflakeOS: NixOS + Hyprland + DankMaterialShell (Framework 13 - Intel 13th gen)";
+  description = "SnowflakeOS: NixOS + Hyprland + Ryoku (Framework 13 - Intel 13th gen)";
 
   inputs = {
-    # DMS y su greeter vienen como módulos nativos de nixpkgs (solo en unstable),
-    # así que no hace falta ningún input extra.
+    ryoku = {
+      url = "github:Ryoku-dev/Ryoku-on-NixOS/main";
+    };
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Perfiles de hardware (aquí, el de tu Framework)
@@ -29,11 +31,13 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ ryoku, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
+        ryoku.nixosModules.default
+        ./ryoku.nix
         ./hardware-configuration.nix
 
         # Perfil oficial para Framework 13 con Intel Core de 13.ª gen (i5-1340P)

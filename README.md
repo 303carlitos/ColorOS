@@ -4,7 +4,7 @@ Mi configuración personal de NixOS (unstable, con flakes) para un Framework 13 
 
 ## Qué incluye
 
-- Hyprland con Ryoku
+- Hyprland con Ryoku on NixOS
 - Secure Boot con Lanzaboote
 - Endurecimiento con nix-mineral (preset `compatibility`)
 - Kernel `latest`, zram y power-profiles-daemon
@@ -15,6 +15,7 @@ Mi configuración personal de NixOS (unstable, con flakes) para un Framework 13 
 | Archivo | Contenido |
 |---|---|
 | `flake.nix` | Entradas y definición del host `framework` |
+| `ryoku.nix` | Escritorio Ryoku, Hyprland y preferencias del host |
 | `configuration.nix` | Nix, red, idioma, hora y teclado |
 | `hardware-configuration.nix` | Discos y hardware de este equipo (MODIFICAR CON ``` nixos-generate-config --root /mnt/ # O el nombre del directorio de configs ```) |
 | `modules/boot.nix` | Arranque, kernel, hardware y energía |

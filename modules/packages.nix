@@ -60,6 +60,7 @@
     usbutils
     sbctl
     brave
+    chromium # dependencia de ryoni
     spotify
     blender
     ringracers
@@ -81,8 +82,9 @@
     gnuchess
     mistral-vibe
     mpvpaper
+    fastfetch
 
-    # --- Complementos de DMS (lo que DMS no trae por sí mismo) ---
+    # --- Aplicaciones de escritorio ---
     kitty
     kdePackages.dolphin
     kdePackages.ark

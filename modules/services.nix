@@ -48,31 +48,27 @@
       network.random-mac = false;
     };
     extras = {
-      # odio la ia generativa que hace cosas de sistema desde el userspace
-      tmpfiles.etc-nixos = true;
+      # No ocultar /etc/nixos: el instalador y ryoku update necesitan leerlo.
+      tmpfiles.etc-nixos = false;
     };
   };
 
   # ---------------------------------------------------------------------------
-  # ESCRITORIO: HYPRLAND + DANKMATERIALSHELL (DMS)
+  # ESCRITORIO: HYPRLAND + RYOKU
   # ---------------------------------------------------------------------------
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
 
-  programs.dux-shell.enable = true;
 
-  services.displayManager.dux-greeter = {
-    enable = true;
-    compositor.name = "hyprland";
-    configHome = "/home/carlos";
-  };
-  services.displayManager.defaultSession = "hyprland";
+  # Ryoku administra Hyprland, sus plugins y las sesiones del escritorio.
 
-  programs.dux-search.enable = true;
+  # El materializador de Hyperion invoca bash explícitamente, pero el PATH
+  # restringido de este servicio no lo incluye de forma predeterminada.
+  systemd.user.services.ryoku-materialize.path = [ pkgs.bash ];
 
-  # Desbloqueo del llavero desde el greeter + agente de polkit de DMS
+  # Llavero de sesión y agente de polkit para el escritorio
   services.gnome.gnome-keyring.enable = true;
   security.polkit.enable = true;
 
