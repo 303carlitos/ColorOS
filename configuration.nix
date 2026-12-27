@@ -11,6 +11,7 @@
     ./modules/services/flatpak.nix
     ./modules/services/mineral.nix
     ./modules/services/wine.nix
+    ./modules/services/tailscale.nix
   ];
 
   # ---------------------------------------------------------------------------
