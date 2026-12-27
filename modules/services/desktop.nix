@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   # Hyprland
@@ -79,6 +79,9 @@
 
   # Ollama (mi ia local favorita)
   services.ollama.enable = true;
+  # No iniciar el servidor en cada arranque: libera memoria para el escritorio
+  # y Sober. Se puede iniciar bajo demanda con systemctl start ollama.service.
+  systemd.services.ollama.wantedBy = lib.mkForce [ ];
 
   # Waydroid
   virtualisation.waydroid.enable = true;

@@ -89,8 +89,8 @@
   # zram reduce escrituras al SSD y se adapta a la RAM instalada.
   zramSwap = {
     enable = true;
-    algorithm = "zstd";
-    memoryPercent = 25;
+    algorithm = "lz4";
+    memoryPercent = 50;
   };
 
   # Reduce escrituras periódicas y despertares del watchdog.

@@ -11,6 +11,7 @@ Mi configuración personal de NixOS (unstable, con flakes) adaptada para un Dell
 - Wine Staging, VirtualBox, Ollama y JDK 25 (para Minecraft)
 - Flatpak declarativo (Sober)
 - Perfil genérico de CPU Intel; microcódigo Intel y aceleración VA-API
+- zram hasta el 50 % de la RAM y Ollama bajo demanda para dejar memoria al escritorio
 
 ## Estructura
 
@@ -35,6 +36,10 @@ Mi configuración personal de NixOS (unstable, con flakes) adaptada para un Dell
 ```bash
 sudo nixos-rebuild switch --flake path:/etc/nixos#optiplex3050
 ```
+
+Ollama queda instalado pero no se inicia automáticamente. Para usarlo,
+inícialo con `sudo systemctl start ollama.service` y detenlo cuando termines
+con `sudo systemctl stop ollama.service`.
 
 ## Actualizar
 
