@@ -34,13 +34,11 @@
     defaultCompositor = "hyprland";
     browser = null;
     shell = "fish";
-    oniHelper.enable = true;
 
     # Ryotunes es inutil
     apps = {
       ryomanager.enable = true;
       ryoni.enable = true;
-      ryoport.enable = true;
     };
 
     # Todas las apps ayudan a evitar errores (no hay ninguna innesesaria
@@ -52,13 +50,10 @@
       "git-tools"
       "pavucontrol"
       "songrec"
-      "openrgb"
       "upscale"
-      "localsend"
       "gamescope"
       "gamemode"
       "mangohud"
-      "vm"
       "flatpak"
       "go"
       "pytools"
@@ -70,7 +65,6 @@
   # GPU Screen Recorder (siempre util)
   programs.gpu-screen-recorder = {
     enable = true;
-    ui.enable = true;
   };
 
   # Llavero de sesión y agente de polkit para el escritorio
