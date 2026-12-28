@@ -1,7 +1,9 @@
 {
-  description = "SnowflakeOS: NixOS + Niri + Noctalia (Dell OptiPlex 3050 - Intel)";
+  description = "SnowflakeOS: NixOS + Umbriel + Noctalia (Dell OptiPlex 3050 - Intel)";
 
   inputs = {
+    umbriel.url = "github:noctalia-dev/umbriel/v1.1.0";
+
     noctalia = {
       url = "github:noctalia-dev/noctalia/v5.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,11 +38,12 @@
     };
   };
 
-  outputs = inputs@{ noctalia, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ umbriel, noctalia, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.optiplex3050 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
+        umbriel.nixosModules.default
         noctalia.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
         ./hardware-configuration.nix

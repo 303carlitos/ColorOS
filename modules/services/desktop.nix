@@ -1,14 +1,15 @@
 { pkgs, ... }:
 
 {
-  # Niri compositor with the Noctalia desktop shell.
-  programs.niri = {
+  # Umbriel compositor with the Noctalia desktop shell.
+  programs.umbriel = {
     enable = true;
   };
 
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
+    systemd.target = "umbriel-session.target";
     recommendedServices.enable = true;
   };
  
