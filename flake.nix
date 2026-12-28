@@ -1,9 +1,10 @@
 {
-  description = "SnowflakeOS: NixOS + Hyprland + Ryoku (Dell OptiPlex 3050 - Intel)";
+  description = "SnowflakeOS: NixOS + Niri + Noctalia (Dell OptiPlex 3050 - Intel)";
 
   inputs = {
-    ryoku = {
-      url = "github:Ryoku-dev/Ryoku-on-NixOS/main";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/v5.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-flatpak = {
@@ -35,12 +36,12 @@
     };
   };
 
-  outputs = inputs@{ ryoku, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ noctalia, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.optiplex3050 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        ryoku.nixosModules.default
+        noctalia.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
         ./hardware-configuration.nix
 

@@ -58,7 +58,6 @@
     usbutils
     sbctl
     brave
-    chromium # dependencia de ryoni
     spotify
     blender
     ringracers

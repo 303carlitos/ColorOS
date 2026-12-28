@@ -18,7 +18,7 @@
       network.random-mac = false;
     };
     extras = {
-      # No ocultar /etc/nixos: el instalador y ryoku update necesitan lee>
+      # No ocultar /etc/nixos: el instalador necesita leerlo.
       tmpfiles.etc-nixos = false;
     };
   };

@@ -1,15 +1,16 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  # Hyprland
-  programs.hyprland = {
+  # Niri compositor with the Noctalia desktop shell.
+  programs.niri = {
     enable = true;
-    xwayland.enable = true;
   };
- 
-  # El materializador de Hyperion invoca bash explícitamente, pero el PATH
-  # restringido de este servicio no lo incluye de forma predeterminada.
-  systemd.user.services.ryoku-materialize.path = [ pkgs.bash ];
+
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = true;
+    recommendedServices.enable = true;
+  };
  
   # Qt (normal)
   qt = {
@@ -27,40 +28,6 @@
 
   programs.dconf.enable = true;
   services.gvfs.enable = true;
-
-  # Ryoku
-  programs.ryoku = {
-    enable = true;
-    defaultCompositor = "hyprland";
-    browser = null;
-    shell = "fish";
-
-    # Ryotunes es inutil
-    apps = {
-      ryomanager.enable = true;
-      ryoni.enable = true;
-    };
-
-    # Todas las apps ayudan a evitar errores (no hay ninguna innesesaria
-    optionalApps = [
-      "prompt"
-      "bash-edit"
-      "fastfetch"
-      "cli-tools"
-      "git-tools"
-      "pavucontrol"
-      "songrec"
-      "upscale"
-      "gamescope"
-      "gamemode"
-      "mangohud"
-      "flatpak"
-      "go"
-      "pytools"
-      "mise"
-    ];
-  };
-  
 
   # GPU Screen Recorder (siempre util)
   programs.gpu-screen-recorder = {
