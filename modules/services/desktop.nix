@@ -1,15 +1,16 @@
 { pkgs, ... }:
 
 {
-  # Umbriel compositor with Dux Modular Shell.
-  programs.umbriel = {
+  # Classic Hyprland session with Dux Modular Shell.
+  programs.hyprland = {
     enable = true;
+    withUWSM = false;
   };
 
   programs.dank-material-shell = {
     enable = true;
     systemd.enable = true;
-    systemd.target = "umbriel-session.target";
+    systemd.target = "graphical-session.target";
   };
  
   # Qt (normal)
@@ -22,9 +23,6 @@
     QT_QPA_PLATFORMTHEME = "qt6ct";
     NIXOS_OZONE_WL = "1";
   };
-
-  # Servicios necesarios
-  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   programs.dconf.enable = true;
   services.gvfs.enable = true;

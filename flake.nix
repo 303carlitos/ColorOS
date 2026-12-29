@@ -1,9 +1,7 @@
 {
-  description = "SnowflakeOS: NixOS + Umbriel + Dux Modular Shell (Dell OptiPlex 3050 - Intel)";
+  description = "SnowflakeOS: NixOS + Hyprland + Dux Modular Shell (Dell OptiPlex 3050 - Intel)";
 
   inputs = {
-    umbriel.url = "github:noctalia-dev/umbriel/v1.1.0";
-
     dms = {
       url = "github:duxlabs-dev/dux-shell/v2.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,12 +36,11 @@
     };
   };
 
-  outputs = inputs@{ umbriel, dms, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ dms, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.optiplex3050 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        umbriel.nixosModules.default
         dms.nixosModules.dank-material-shell
         nix-flatpak.nixosModules.nix-flatpak
         ./hardware-configuration.nix

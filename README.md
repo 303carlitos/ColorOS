@@ -4,7 +4,7 @@ Mi configuración personal de NixOS (unstable, con flakes) adaptada para un Dell
 
 ## Qué incluye
 
-- Umbriel con Dux Modular Shell (DMS) en NixOS
+- Hyprland (sesión clásica, sin UWSM) con Dux Modular Shell (DMS) en NixOS
 - Secure Boot con Lanzaboote
 - Endurecimiento con nix-mineral (preset `compatibility`)
 - Kernel `latest`, zram y perfiles de energía
@@ -23,7 +23,7 @@ Mi configuración personal de NixOS (unstable, con flakes) adaptada para un Dell
 | `modules/packages.nix` | Paquetes, fuentes, fish y nix-ld |
 | `modules/overlays.nix` | `jdk25-custom` |
 | `modules/users.nix` | Usuario `carlos` (cámbialo si no te llamas así) |
-| `modules/services/desktop.nix` | Umbriel, Dux Modular Shell, grabación y Ollama |
+| `modules/services/desktop.nix` | Hyprland, Dux Modular Shell, grabación y Ollama |
 | `modules/services/firmware.nix` | Firmware, gráficos Intel, Bluetooth, audio y energía |
 | `modules/services/flatpak.nix` | Flatpak |
 | `modules/services/mineral.nix` | Endurecimiento |
