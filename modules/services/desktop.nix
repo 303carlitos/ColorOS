@@ -1,16 +1,15 @@
 { pkgs, ... }:
 
 {
-  # Umbriel compositor with the Noctalia desktop shell.
+  # Umbriel compositor with Dux Modular Shell.
   programs.umbriel = {
     enable = true;
   };
 
-  programs.noctalia = {
+  programs.dank-material-shell = {
     enable = true;
     systemd.enable = true;
     systemd.target = "umbriel-session.target";
-    recommendedServices.enable = true;
   };
  
   # Qt (normal)
