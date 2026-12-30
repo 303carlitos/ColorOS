@@ -88,24 +88,34 @@
     mint-cursor-themes
 
     # --- Aplicaciones de escritorio ---
-    kitty
-    kdePackages.dolphin
-    kdePackages.ark
-    cliphist wl-clipboard
+    cliphist 
+    wl-clipboard
     brightnessctl
     playerctl
     glib
     gsettings-desktop-schemas
-    adw-gtk3
-    orchis-theme
-    kdePackages.qt6ct
-    kdePackages.plasma-integration
     darkly
-    wf-recorder
     ffmpeg
     imagemagick
     img2pdf
     tesseract5
+    # XApps (esencia de Linux Mint)
+    xed
+    xviewer
+    xreader
+    pix
+    nemo-with-extensions
+
+    # Utilidades clásicas de Mint
+    celluloid
+    rhythmbox
+    file-roller
+    gnome-calculator
+    gnome-screenshot
+    gnome-system-monitor
+    transmission_4-gtk
+    warpinator
+    
     # --- Wine y compatibilidad Windows ---
     wineWow64Packages.stagingFull
     winetricks
