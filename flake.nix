@@ -28,7 +28,6 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
 
   outputs = inputs@{, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
