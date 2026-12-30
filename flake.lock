@@ -119,16 +119,16 @@
       "locked": {
         "lastModified": 1793621436,
         "narHash": "sha256-6OFCgrdrezGxGKBjHy44nZD7bYZkVnUAdjQfqNqDnr8=",
-        "ref": "master",
+        "owner": "feelyourwarmth",
+        "repo": "imgborders",
         "rev": "a4cc5c7f15c98762611e80f4feb8f2e63fed44e2",
-        "revCount": 78,
-        "type": "git",
-        "url": "https://codeberg.org/zacoons/imgborders.git"
+        "type": "github"
       },
       "original": {
+        "owner": "feelyourwarmth",
         "ref": "master",
-        "type": "git",
-        "url": "https://codeberg.org/zacoons/imgborders.git"
+        "repo": "imgborders",
+        "type": "github"
       }
     },
     "imgbordersSrc_2": {
@@ -214,11 +214,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797466222,
-        "narHash": "sha256-9GnTT8TL+DXoeyTb8zp/gOwI6HqSFJEraBrs30+iZro=",
+        "lastModified": 1798059825,
+        "narHash": "sha256-7Cm/d6EfbRFV1eL1zrQAP8m9XvdaJ9GHCVyIRRJ/T5U=",
         "owner": "nix-community",
         "repo": "nix-mineral",
-        "rev": "53c01af4dde533c621a68bac85fed58ce227038c",
+        "rev": "fd78b887a227d0ca3f306de21a28deda4fcd480f",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797933450,
-        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+        "lastModified": 1798530607,
+        "narHash": "sha256-NdaCwYweILoRB5oQ0moIzKQt8jEG8iz5RITKekndzqk=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+        "rev": "d53962be76d4a0852b24401eb6c65904cfb3b7fb",
         "type": "github"
       },
       "original": {
@@ -250,11 +250,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
         "type": "github"
       },
       "original": {
@@ -292,22 +292,6 @@
         "owner": "NixOS",
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1787498568,
-        "narHash": "sha256-9i/VTdusq/+NM/tz+J1Re+ojkMB8MBf0QshnYfzHz30=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "56c02bc00adcf003215cc4bd996d6efaf4cff188",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "56c02bc00adcf003215cc4bd996d6efaf4cff188",
         "type": "github"
       }
     },
@@ -364,6 +348,23 @@
         "type": "github"
       }
     },
+    "ryofilesSrc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798492890,
+        "narHash": "sha256-CCZh23XGxhMwM36J+zNGlqkfAPc4PV94ifabimnhZmA=",
+        "owner": "Ryoku-dev",
+        "repo": "ryofiles",
+        "rev": "5e6db5e0c56f8e16b9dfe30bc392b3cbc29c3919",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Ryoku-dev",
+        "repo": "ryofiles",
+        "rev": "5e6db5e0c56f8e16b9dfe30bc392b3cbc29c3919",
+        "type": "github"
+      }
+    },
     "ryoku": {
       "inputs": {
         "bibataMaterialSrc": "bibataMaterialSrc",
@@ -371,6 +372,7 @@
         "imgbordersSrc": "imgbordersSrc",
         "inirSrc": "inirSrc",
         "nixpkgs": "nixpkgs_2",
+        "ryofilesSrc": "ryofilesSrc",
         "ryokuHyperion": "ryokuHyperion",
         "ryokuPackagesNixpkgs": "ryokuPackagesNixpkgs",
         "ryokuUpstream": [
@@ -388,11 +390,11 @@
         "umbrielRyokuSrc": "umbrielRyokuSrc"
       },
       "locked": {
-        "lastModified": 1798061838,
-        "narHash": "sha256-tpoyrV0g8wbSJncKDZkq+lvVpnr4bgOVLfKPX//UtBw=",
+        "lastModified": 1798591976,
+        "narHash": "sha256-fP4cneKdb0OlhLMPJiaZsvAjoybwRzwD0TIwOhzs/X8=",
         "owner": "Ryoku-dev",
         "repo": "Ryoku-on-NixOS",
-        "rev": "af98573f32cd50a73680812b21b4c143a32c91c6",
+        "rev": "eadca50aef5e7320bbe4012a924ba45e762cfd8e",
         "type": "github"
       },
       "original": {
@@ -410,24 +412,27 @@
         ],
         "hyprglassSrc": "hyprglassSrc_2",
         "imgbordersSrc": "imgbordersSrc_2",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": [
+          "ryoku",
+          "ryokuPackagesNixpkgs"
+        ],
         "ryomanagerSrc": "ryomanagerSrc",
         "ryoport": "ryoport",
         "ryotunesSrc": "ryotunesSrc",
         "skwdWall": "skwdWall"
       },
       "locked": {
-        "lastModified": 1797987611,
-        "narHash": "sha256-fc4RZGLeb0KRgKF6kH2BlH0+dW2BFyypDrexQfb3sQ4=",
+        "lastModified": 1798311654,
+        "narHash": "sha256-kkKs/BSPjyYKsT4IOYDmQTPa4pOF7HLxF4Sd+X0YA+M=",
         "owner": "Ryoku-dev",
         "repo": "ryoku",
-        "rev": "4cf198f78f84f1c1ef440de71d1aac44584cdfe1",
+        "rev": "f90d8e5e4d2c63d9a2b6b2da69ac4b2ee80c9b7e",
         "type": "github"
       },
       "original": {
         "owner": "Ryoku-dev",
         "repo": "ryoku",
-        "rev": "4cf198f78f84f1c1ef440de71d1aac44584cdfe1",
+        "rev": "f90d8e5e4d2c63d9a2b6b2da69ac4b2ee80c9b7e",
         "type": "github"
       }
     },
@@ -518,18 +523,18 @@
     "ryostoreUnified": {
       "flake": false,
       "locked": {
-        "lastModified": 1797984428,
-        "narHash": "sha256-DEhXEky5xAAgwphUtVvqxn4Bc+zzF3trSo2U3Tcgjks=",
-        "ref": "unstable-dev",
-        "rev": "1dac4fdef08fbab7b3cb4738fdc2f0113ccea93b",
-        "revCount": 177,
-        "type": "git",
-        "url": "https://github.com/Ryoku-dev/ryostore-app.git"
+        "lastModified": 1798509970,
+        "narHash": "sha256-xHSTInlLHWh3CXS4wcToUKHeL2DYtSxbQq3B8LJVdVU=",
+        "owner": "Ryoku-dev",
+        "repo": "ryostore-app",
+        "rev": "2db4998f1318055a92142c0b269bcc4a08b662c2",
+        "type": "github"
       },
       "original": {
-        "ref": "unstable-dev",
-        "type": "git",
-        "url": "https://github.com/Ryoku-dev/ryostore-app.git"
+        "owner": "Ryoku-dev",
+        "repo": "ryostore-app",
+        "rev": "2db4998f1318055a92142c0b269bcc4a08b662c2",
+        "type": "github"
       }
     },
     "ryotunes": {

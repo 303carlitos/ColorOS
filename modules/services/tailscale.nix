@@ -17,4 +17,25 @@
   systemd.services.tailscaled.serviceConfig.Environment = [ 
     "TS_DEBUG_FIREWALL_MODE=nftables" 
   ];
+
+  # Minecraft server
+  services.minecraft-server = {
+    enable = true;
+    eula = true;
+    declarative = true;
+    package = pkgs.minecraft-server;
+
+    # 8 GB de RAM reservada desde el inicio
+    jvmOpts = "-Xms8G -Xmx8G -XX:+UseG1GC";
+
+    serverProperties = {
+      server-port = 4586;
+      gamemode = "survival";
+      difficulty = "normal";
+      max-players = 6;
+      motd = "Servidor Casero NixOS";
+      online-mode = false;
+    };
+  };
+
 }

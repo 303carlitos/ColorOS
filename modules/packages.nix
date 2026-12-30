@@ -62,7 +62,6 @@
     spotify
     blender
     ringracers
-    libreoffice-qt
     yq
     (python3.withPackages (ps: with ps; [
       pyserial
