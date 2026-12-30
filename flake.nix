@@ -1,35 +1,29 @@
 {
   description = "NixOS + Cinnamon (Framework 13 - Intel 13th gen)";
 
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
-    };
+  inputs = {
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Perfiles de hardware (aquí, el de tu Framework)
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    # Que nixos-hardware use el mismo nixpkgs que el sistema
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
 
     # Endurecimiento del sistema (nix-community/nix-mineral).
-    # Usa el mismo nixpkgs (unstable) que el resto del sistema.
     nix-mineral = {
       url = "github:nix-community/nix-mineral";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Lanzaboote: arranque firmado para UEFI Secure Boot. Instala systemd-boot
-    # pero arranca un stub UKI firmado que verifica el kernel/initrd de cada
-    # generación, de modo que NO hay que re-firmar nada en cada rebuild.
-    # Claves en /var/lib/sbctl (gestionadas con sbctl). Fijado a la release
-    # estable v1.2.0.
+    # Lanzaboote: arranque firmado para UEFI Secure Boot.
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+  };
 
-  outputs = inputs@{, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ nix-flatpak, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };

@@ -2,9 +2,7 @@
 
 {
   # QT
-  qt = {
-  enabled = true;
-  }
+  qt.enable = true;
 
   # Cinnamon
   services.xserver.enable = true;
