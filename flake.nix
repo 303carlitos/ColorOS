@@ -1,10 +1,5 @@
 {
-  description = "SnowflakeOS: NixOS + Hyprland + Ryoku (Framework 13 - Intel 13th gen)";
-
-  inputs = {
-    ryoku = {
-      url = "github:Ryoku-dev/Ryoku-on-NixOS/main";
-    };
+  description = "NixOS + Cinnamon (Framework 13 - Intel 13th gen)";
 
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
@@ -35,12 +30,11 @@
     };
   };
 
-  outputs = inputs@{ ryoku, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{, nix-flatpak, self, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        ryoku.nixosModules.default
         nix-flatpak.nixosModules.nix-flatpak
         ./hardware-configuration.nix
 
