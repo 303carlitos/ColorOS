@@ -80,6 +80,12 @@
     mistral-vibe
     mpvpaper
     fastfetch
+    mint-themes
+    mint-y-icons
+    mint-x-icons
+    mint-l-theme
+    mint-l-icons
+    mint-cursor-themes
 
     # --- Aplicaciones de escritorio ---
     kitty
