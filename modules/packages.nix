@@ -75,7 +75,7 @@
     ringracers
     en-croissant
     stockfish
-    gnuchess
+    cava
     mistral-vibe
     krita
 
