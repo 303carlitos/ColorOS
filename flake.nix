@@ -1,12 +1,7 @@
 {
-  description = "NixOS + Hyprland + Dux Modular Shell (Framework 13 - Intel 13th gen)";
+  description = "NixOS + KDE Plasma 6 (Framework 13 - Intel 13th gen)";
 
   inputs = {
-    dms = {
-      url = "github:duxlabs-dev/dux-shell/v2.2.1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -28,12 +23,11 @@
     };
   };
 
-  outputs = inputs@{ dms, nix-flatpak, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
+  outputs = inputs@{ nix-flatpak, nixpkgs, nixos-hardware, nix-mineral, lanzaboote, ... }: {
     nixosConfigurations.framework = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        dms.nixosModules.dank-material-shell
         nix-flatpak.nixosModules.nix-flatpak
         ./hardware-configuration.nix
 

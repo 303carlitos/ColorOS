@@ -80,8 +80,53 @@
     mistral-vibe
     mpvpaper
     fastfetch
-    kitty
+    kdePackages.ark
+    kdePackages.calligra
+    kdePackages.discover
     kdePackages.dolphin
+    kdePackages.dolphin-plugins
+    kdePackages.elisa
+    kdePackages.falkon
+    kdePackages.ffmpegthumbs
+    kdePackages.filelight
+    kdePackages.gwenview
+    kdePackages.kate
+    kdePackages.k3b
+    kdePackages.kcalc
+    kdePackages.kcharselect
+    kdePackages.kclock
+    kdePackages.kcolorchooser
+    kdePackages.kdegraphics-thumbnailers
+    kdePackages.kdenetwork-filesharing
+    kdePackages.kdenlive
+    kdePackages.kdeconnect-kde
+    kdePackages.kfind
+    kdePackages.kget
+    kdePackages.kleopatra
+    kdePackages.kio-admin
+    kdePackages.kio-extras
+    kdePackages.kio-fuse
+    kdePackages.kmail
+    kdePackages.kmix
+    kdePackages.korganizer
+    kdePackages.konsole
+    kdePackages.konversation
+    kdePackages.krdc
+    kdePackages.krfb
+    kdePackages.kwalletmanager
+    kdePackages.kinfocenter
+    kdePackages.kdeplasma-addons
+    kdePackages.okular
+    kdePackages.partitionmanager
+    kdePackages.plasma-browser-integration
+    kdePackages.plasma-firewall
+    kdePackages.plasma-systemmonitor
+    kdePackages.plasma-vault
+    kdePackages.print-manager
+    kdePackages.spectacle
+    kdePackages.systemsettings
+    kdePackages.yakuake
+    krita
 
     # --- Aplicaciones de escritorio ---
     cliphist 

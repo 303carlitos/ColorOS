@@ -1,18 +1,17 @@
 { ... }:
 
 {
-  programs.hyprland = {
+  services.xserver.enable = true;
+
+  services.displayManager.sddm = {
     enable = true;
-    withUWSM = false;
+    wayland.enable = true;
   };
 
-  programs.dank-material-shell = {
+  services.desktopManager.plasma6 = {
     enable = true;
-    systemd.enable = true;
-    systemd.target = "graphical-session.target";
   };
 
-  services.gnome.gnome-keyring.enable = true;
   security.polkit.enable = true;
 
   services.ollama.enable = true;

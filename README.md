@@ -4,7 +4,7 @@ Mi configuración personal de NixOS (unstable, con flakes) para un Framework 13 
 
 ## Qué incluye
 
-- Hyprland con Dux Modular Shell (DMS) en NixOS
+- KDE Plasma 6 con SDDM y una selección amplia de aplicaciones KDE
 - Secure Boot con Lanzaboote
 - Endurecimiento con nix-mineral (preset `compatibility`)
 - Kernel `latest`, zram y power-profiles-daemon
@@ -21,7 +21,7 @@ Mi configuración personal de NixOS (unstable, con flakes) para un Framework 13 
 | `modules/packages.nix` | Paquetes, fuentes, fish y nix-ld |
 | `modules/overlays.nix` | `jdk25-custom` |
 | `modules/users.nix` | Usuario `carlos` (cámbialo si no te llamas así) |
-| `modules/services/desktop.nix` | Hyprland, Dux Modular Shell y Ollama |
+| `modules/services/desktop.nix` | KDE Plasma 6, SDDM y Ollama |
 | `modules/services/firmware.nix` | Firmware, gráficos, Bluetooth, audio y energía |
 | `modules/services/flatpak.nix` | Flatpak |
 | `modules/services/mineral.nix` | Endurecimiento |
