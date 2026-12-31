@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   fonts.packages = with pkgs; [
@@ -12,6 +12,10 @@
 
   # Shell
   programs.fish.enable = true;
+
+  # KDE (con sus servicios y reglas de firewall)
+  programs.kdeconnect.enable = true;
+  programs.partition-manager.enable = true;
 
   environment.pathsToLink = [ "/share/gsettings-schemas" ];
 
@@ -49,6 +53,7 @@
   # PAQUETES
   # ---------------------------------------------------------------------------
   environment.systemPackages = with pkgs; [
+    # --- Sistema y terminal ---
     git
     vim
     wget
@@ -57,90 +62,59 @@
     pciutils
     usbutils
     sbctl
-    brave
-    chromium # dependencia de ryoni
-    spotify
-    blender
-    ringracers
     yq
-    (python3.withPackages (ps: with ps; [
-      pyserial
-      argcomplete
-    ]))
-    arduino-ide
+    fastfetch
+    python3
     jdk25-custom
-    xrandr
-    mpv
-    vlc
-    qview
+
+    # --- Aplicaciones ---
+    brave
     equibop
+    spotify
+    vlc
+    ringracers
     en-croissant
     stockfish
     gnuchess
     mistral-vibe
-    mpvpaper
-    fastfetch
+    krita
+
+    # --- KDE ---
     kdePackages.ark
-    kdePackages.calligra
-    kdePackages.discover
     kdePackages.dolphin
     kdePackages.dolphin-plugins
-    kdePackages.elisa
-    kdePackages.falkon
     kdePackages.ffmpegthumbs
     kdePackages.filelight
     kdePackages.gwenview
     kdePackages.kate
-    kdePackages.k3b
     kdePackages.kcalc
-    kdePackages.kcharselect
-    kdePackages.kclock
-    kdePackages.kcolorchooser
     kdePackages.kdegraphics-thumbnailers
-    kdePackages.kdenetwork-filesharing
     kdePackages.kdenlive
-    kdePackages.kdeconnect-kde
+    kdePackages.kdeplasma-addons
     kdePackages.kfind
-    kdePackages.kget
-    kdePackages.kleopatra
     kdePackages.kio-admin
     kdePackages.kio-extras
     kdePackages.kio-fuse
-    kdePackages.kmail
-    kdePackages.kmix
-    kdePackages.korganizer
     kdePackages.konsole
-    kdePackages.konversation
-    kdePackages.krdc
-    kdePackages.krfb
-    kdePackages.kwalletmanager
-    kdePackages.kinfocenter
-    kdePackages.kdeplasma-addons
     kdePackages.okular
-    kdePackages.partitionmanager
     kdePackages.plasma-browser-integration
     kdePackages.plasma-firewall
     kdePackages.plasma-systemmonitor
     kdePackages.plasma-vault
     kdePackages.print-manager
     kdePackages.spectacle
-    kdePackages.systemsettings
-    kdePackages.yakuake
-    krita
+    darkly
 
-    # --- Aplicaciones de escritorio ---
-    cliphist 
+    # --- Utilidades ---
     wl-clipboard
-    brightnessctl
     playerctl
     glib
     gsettings-desktop-schemas
-    darkly
     ffmpeg
     imagemagick
     img2pdf
     tesseract5
-    
+
     # --- Wine y compatibilidad Windows ---
     wineWow64Packages.stagingFull
     winetricks
