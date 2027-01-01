@@ -76,6 +76,7 @@
     en-croissant
     stockfish
     cava
+    audacity_3
     mistral-vibe
     krita
 
